@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css?v=1.1">
+</head>
+<body>
+    <div class="container">
+        <h1>Lounge Dashboard</h1>
+        <p class="subtitle">Staff monitoring and maintenance portal.</p>
+
+        <div class="cards">
+            <div class="card">
+                <div class="label">Current Occupancy</div>
+                <div class="big-number" id="occupancy">-</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Total Entry Today</div>
+                <div class="big-number" id="entries">-</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Total Exit Today</div>
+                <div class="big-number" id="exits">-</div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- ---- LIGHTING ---- -->
+             <div class="panel">
+                <div class="panel-title">Lighting System Status</div>
+                <div class="status-row">
+                    <span>Current Mode</span>
+                    <span id="modeBadge" class="badge manual">MANUAL</span>
+                </div>
+
+                <div class="status-row">
+                    <span>Brightness</span>
+                    <strong id="brightnessText">0</strong>
+                </div>  
+
+                <div class="status-row">
+                    <span>Current Mode</span>
+                    <span id="modeBadge" class="badge manual">MANUAL</span>
+                </div>
+
+                <div class="status-row">
+                    <span>Brightness Output</span>
+                    <span class="status-value"><span id="brightnessText">0</span> / 255</span>
+                </div>
+
+                <div class="controls-section">
+                    <div class="controls-label">Mode Override</div>
+                    <div class="btn-group">
+                        <button id="btn-auto" onclick="setMode('AUTO')">AUTO</button>
+                        <button id="btn-manual" onclick="setMode('MANUAL')">MANUAL</button>
+                    </div>
+
+                    <div class="controls-label">Manual State Control</div>
+                    <div class="btn-group">
+                        <button id="btn-on" onclick="lightsOn()">Lights ON</button>
+                        <button id="btn-off" onclick="lightsOff()">Lights OFF</button>
+                    </div>
+                </div>
+
+                <div class="brightness-box">
+                    <p>Dimming Level adjustment</p>
+                    <input type="range" min="0" max="255" id="slider" oninput="setBrightness(this.value)">
+                </div>
+            </div>
+            <div class="panel">
+                    <div class="panel-title">System Statistics</div>
+                    <div class="status-row">
+                        <span>Current Hardware Brightness</span>
+                        <span class="status-value" id="brightnessValue">MANUAL</span>
+                    </div>
+                    <div class="status-row">
+                        <span>Current Soft Mode</span>
+                        <span class="status-value" id="modeText">MANUAL</span>
+                    </div>
+                    <div class="status-row">
+                        <span>Last Endpoint Handshake</span>
+                        <span class="status-value" id="lastUpdate">--</span>
+                    </div>
+                </div>
+
+            <br>
+        </div>
+        <div class="panel">
+                <div class="panel-title">Recent Access Logs</div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Result</th>
+                            <th>Reason</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logTableBody">
+                        <tr>
+                            <td>John Doe</td>
+                            <td class="success">GRANTED</td>
+                            <td>ACCESS GRANTED</td>
+                            <td>10:12 AM</td>
+                        </tr>
+                        <tr>
+                            <td>Jane Smith</td>
+                            <td class="fail">DENIED</td>
+                            <td>PAYMENT REQUIRED</td>
+                            <td>10:15 AM</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+    </div>
+</body>
+<script src="/static/script.js"></script>
+</html>
